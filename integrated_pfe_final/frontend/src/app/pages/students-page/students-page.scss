@@ -1,0 +1,19 @@
+/* La page étudiants hérite des styles globaux de styles.scss */
+/* On peut ajouter ici des personnalisations spécifiques */
+
+/* Titre de section */
+h4.card-title {
+  color: #0a1f44;
+  font-weight: 700;
+}
+
+/* Badge pour le nombre d'étudiants */
+.badge {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+}
+
+/* En-tête du tableau d'affectation */
+.card-header.bg-primary {
+  background-color: #0a1f44 !important;
+}

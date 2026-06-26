@@ -1,0 +1,6 @@
+.container { padding: 24px; max-width: 1200px; margin: auto; }
+h1 { margin-bottom: 8px; }
+.subtitle { color: #666; margin-bottom: 24px; }
+.cards-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+.pdf-card { flex: 1; min-width: 280px; }
+mat-card-actions { padding: 16px; display: flex; flex-wrap: wrap; gap: 8px; }

@@ -1,0 +1,90 @@
+/* Import du thème Angular Material */
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+/* ===== VARIABLES DE COULEURS PREMIUM ===== */
+:root {
+  --primary-deep:  #0a1f44;   /* Bleu ENSAH Profond */
+  --primary-bright: #1e40af;  /* Bleu Royal Vibrant */
+  --primary-gradient: linear-gradient(135deg, #0a1f44 0%, #1e40af 100%);
+  --accent-blue:   #3b82f6;   /* Bleu Électrique pour les accents */
+  --bg-soft:       #f8fafc;   /* Fond très clair et propre */
+  --card-shadow:   0 4px 20px rgba(10, 31, 68, 0.08);
+  --border-color:  #e2e8f0;
+}
+
+/* ===== STYLES DE BASE ===== */
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-soft);
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== BOUTONS PREMIUM ===== */
+.btn-primary, .btn-success, .btn-info, .btn-warning {
+  background: var(--primary-gradient) !important;
+  border: none !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 10px 24px !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 12px rgba(10, 31, 68, 0.15) !important;
+}
+
+.btn-primary:hover, .btn-success:hover, .btn-info:hover, .btn-warning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(10, 31, 68, 0.25) !important;
+  filter: brightness(1.1);
+}
+
+.btn-outline-primary, .btn-outline-success, .btn-outline-info, .btn-outline-warning {
+  color: var(--primary-deep) !important;
+  border: 2px solid var(--primary-deep) !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+}
+
+.btn-outline-primary:hover, .btn-outline-success:hover, .btn-outline-info:hover, .btn-outline-warning:hover {
+  background: var(--primary-deep) !important;
+  color: white !important;
+}
+
+/* ===== CARTES (CARDS) ===== */
+.card {
+  border: 1px solid var(--border-color) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(10, 31, 68, 0.12) !important;
+}
+
+/* ===== BADGES ===== */
+.badge.bg-primary, .badge.bg-success, .badge.bg-info, .badge.bg-warning {
+  background: var(--primary-deep) !important;
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+}
+
+.bg-primary-subtle, .bg-success-subtle, .bg-info-subtle, .bg-warning-subtle {
+  background-color: #eff6ff !important;
+  color: var(--primary-bright) !important;
+  border: 1px solid #dbeafe !important;
+}
+
+/* ===== TITRES ===== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--primary-deep);
+  font-weight: 700;
+}
+
+/* ===== SPINNER ===== */
+.spinner-border {
+  color: var(--primary-bright) !important;
+}
+

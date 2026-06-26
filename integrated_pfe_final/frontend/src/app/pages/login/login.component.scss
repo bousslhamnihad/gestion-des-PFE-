@@ -1,0 +1,194 @@
+/* ===== WEB DESIGN SYSTEM & GLOBAL OVERRIDES ===== */
+.login-wrapper {
+  background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  color: #333333;
+}
+
+/* ===== MAIN LOGIN CARD CONTAINER ===== */
+.login-card {
+  max-width: 920px;
+  min-height: 520px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  
+  .row {
+    min-height: 520px;
+  }
+}
+
+/* ===== LEFT PANEL (Campus Graphic & Brand Badge) ===== */
+.campus-side {
+  background-color: #eef5fb;
+  overflow: hidden;
+  height: 100%;
+  min-height: 520px;
+  padding: 0;
+
+  .campus-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Iconic Centered Blue Brand Badge Overlay */
+.brand-badge-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(45, 106, 235, 0.85); /* Semitransparent blue matching screenshot */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  width: 180px;
+  height: 180px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  &:hover {
+    transform: translate(-50%, -52%);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
+  }
+
+  .white-logo-card {
+    background: #ffffff;
+    width: 140px;
+    height: 140px;
+    border-radius: 18px;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+}
+
+/* ===== RIGHT PANEL (Form and Inputs) ===== */
+.form-side {
+  min-height: 520px;
+  
+  .font-title {
+    color: #495057;
+    font-weight: 300; /* Thin, elegant text */
+    letter-spacing: -0.5px;
+  }
+
+  /* Soft Light Blue-Gray Pill Inputs */
+  .form-control-pill {
+    background-color: #eef2f8; /* Soft shade matching screenshot */
+    border: 1px solid #dee5f0;
+    border-radius: 30px;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.95rem;
+    color: #495057;
+    transition: all 0.2s ease-in-out;
+    box-shadow: none;
+
+    &::placeholder {
+      color: #a0aec0;
+      font-weight: 400;
+    }
+
+    &:focus {
+      background-color: #ffffff;
+      border-color: #4e73df;
+      box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.15);
+      outline: 0;
+    }
+  }
+
+  /* Custom styled checkboxes */
+  .custom-checkbox-container {
+    padding-left: 0.2rem;
+    
+    .custom-checkbox {
+      width: 1.15em;
+      height: 1.15em;
+      border-radius: 4px;
+      border: 1px solid #cbd5e0;
+      cursor: pointer;
+      
+      &:checked {
+        background-color: #4e73df;
+        border-color: #4e73df;
+      }
+    }
+    
+    .cursor-pointer {
+      cursor: pointer;
+      user-select: none;
+    }
+  }
+
+  /* Connection Button */
+  .btn-connect-pill {
+    background-color: #4e73df; /* Royal blue */
+    color: #ffffff;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(78, 115, 223, 0.2);
+
+    &:hover:not(:disabled) {
+      background-color: #3b5cbd;
+      box-shadow: 0 5px 12px rgba(78, 115, 223, 0.35);
+    }
+    
+    &:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    &:disabled {
+      background-color: #cbd5e0;
+      color: #718096;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+  }
+
+  /* Help & Support Links */
+  .links-container {
+    .text-blue-muted {
+      color: #4e73df;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: #224abe;
+        text-decoration: underline !important;
+      }
+    }
+  }
+
+  /* Form footer */
+  .font-footer {
+    font-size: 0.75rem;
+    color: #a0aec0;
+  }
+}
+
+/* ===== ANIMATIONS AND RESPONSIVENESS ===== */
+@media (max-width: 767.98px) {
+  .form-side {
+    padding: 3rem 1.5rem !important;
+  }
+}

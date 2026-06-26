@@ -1,0 +1,124 @@
+<!-- Bloc Import Excel -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h4 class="card-title mb-3">📋 Import Étudiants via Excel</h4>
+
+    <div class="row g-2 align-items-center">
+      <div class="col-md-8">
+        <input class="form-control" type="file" (change)="onStudentFileSelected($event)" accept=".xlsx,.xls" />
+      </div>
+      <div class="col-md-4 d-flex gap-2">
+        <button class="btn btn-primary flex-grow-1" type="button" (click)="importStudentsExcel()" [disabled]="loading">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          Importer
+        </button>
+        <button class="btn btn-outline-info" type="button" (click)="autoAffecter()" title="Affecter automatiquement les encadrants">
+           ⚡ Auto-Affecter
+        </button>
+      </div>
+    </div>
+
+    <!-- Alertes de statut -->
+    <div class="mt-3" *ngIf="importSuccess">
+      <div class="alert alert-success mb-0">✅ {{ importSuccess }}</div>
+    </div>
+    <div class="mt-3" *ngIf="importError">
+      <div class="alert alert-danger mb-0">❌ {{ importError }}</div>
+    </div>
+    <div class="mt-3" *ngIf="actionSuccess">
+      <div class="alert alert-success mb-0">✅ {{ actionSuccess }}</div>
+    </div>
+    <div class="mt-3" *ngIf="actionError">
+      <div class="alert alert-danger mb-0">❌ {{ actionError }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Interface d'affectation (Conditionnelle) -->
+<div class="card shadow-sm mb-4 border-primary" *ngIf="selectedStudent">
+  <div class="card-header bg-primary text-white">
+    Affecter un encadrant à {{ selectedStudent.nom }} {{ selectedStudent.prenom }}
+  </div>
+  <div class="card-body">
+    <div class="row align-items-end">
+      <div class="col-md-8">
+        <label class="form-label">Choisir un encadrant :</label>
+        <select class="form-select" [(ngModel)]="selectedEncadrantId">
+          <option [ngValue]="null">--- Sélectionner ---</option>
+          <option *ngFor="let enc of encadrants" [ngValue]="enc.id">
+            {{ enc.nom }} {{ enc.prenom }} ({{ enc.discipline }})
+          </option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <button class="btn btn-primary w-100" (click)="affecterEncadrant()">Valider</button>
+        <button class="btn btn-link w-100 mt-1" (click)="selectedStudent = null">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Liste des étudiants -->
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="card-title mb-0">Liste des étudiants</h4>
+      <span class="badge bg-primary">{{ students.length }} étudiants</span>
+    </div>
+
+    <div class="alert alert-info" *ngIf="loading && students.length === 0">Chargement des données...</div>
+    <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+
+    <div class="table-responsive" *ngIf="students.length > 0">
+      <table class="table table-striped table-hover align-middle border">
+        <thead class="table-dark">
+          <tr>
+            <th>CNE</th>
+            <th>Nom Complet</th>
+            <th>Filière</th>
+            <th>Encadrant</th>
+            <th>Soutenance (Salle / Heure)</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let student of students">
+            <td><small class="text-muted">{{ student.cne }}</small></td>
+            <td><strong>{{ student.nom }} {{ student.prenom }}</strong></td>
+            <td>
+              <span class="badge bg-secondary">{{ student.groupe?.filiere || student.filiere_nom || 'N/A' }}</span>
+            </td>
+            <td>
+              <div *ngIf="student.projet?.encadrant">
+                👨‍🏫 {{ student.projet?.encadrant?.nom }} {{ student.projet?.encadrant?.prenom }}
+                <button class="btn btn-sm btn-link p-0 ms-1" (click)="openAffectationModal(student)">Modifier</button>
+              </div>
+              <button class="btn btn-sm btn-outline-primary" *ngIf="!student.projet?.encadrant" (click)="openAffectationModal(student)">
+                ➕ Affecter
+              </button>
+            </td>
+            <td>
+              <div *ngIf="student.projet?.soutenance">
+                🏫 {{ student.projet?.soutenance?.salle?.nom }}<br>
+                <small class="text-primary">📅 {{ student.projet?.soutenance?.creneau?.date }} à {{ student.projet?.soutenance?.creneau?.heure_debut }}</small>
+              </div>
+              <span *ngIf="!student.projet?.soutenance" class="text-muted">-</span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <button class="btn btn-sm btn-outline-info" title="Télécharger PV PDF" (click)="downloadPV(student.id)">
+                  📄
+                </button>
+                <button class="btn btn-sm btn-outline-danger" (click)="deleteStudent(student)">
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-muted mb-0" *ngIf="!loading && students.length === 0">Aucun étudiant trouvé. Veuillez importer un fichier Excel.</p>
+  </div>
+</div>
